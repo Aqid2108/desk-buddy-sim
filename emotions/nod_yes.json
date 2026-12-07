@@ -1,0 +1,15 @@
+{
+  "name": "nod_yes",
+  "kind": "gesture",
+  "description": "Three nods for yes. Green glow.",
+  "led": {"color": "green"},
+  "steps": [
+    {"pose": {"shoulder": 10, "wrist": -8}, "time": 0.4},
+    {"repeat": 3, "steps": [
+      {"pose": {"elbow": 10, "wrist": 22}, "time": 0.22},
+      {"pose": {"elbow": -2, "wrist": -8}, "time": 0.22}
+    ]},
+    {"wait": 0.3},
+    {"home": true, "time": 0.8}
+  ]
+}

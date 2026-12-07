@@ -1,0 +1,18 @@
+{
+  "name": "greeting",
+  "kind": "gesture",
+  "description": "Perks up, bows, then waves hello. Yellow glow.",
+  "led": {"color": "yellow"},
+  "steps": [
+    {"pose": {"shoulder": 10, "elbow": -12, "wrist": -22}, "time": 0.5, "ease": "out"},
+    {"pose": {"shoulder": 24, "elbow": 22, "wrist": 24}, "time": 0.55},
+    {"pose": {"shoulder": 14, "elbow": -6, "wrist": -20}, "time": 0.5},
+    {"repeat": 2, "steps": [
+      {"pose": {"base_yaw": 26}, "time": 0.25},
+      {"pose": {"base_yaw": -26}, "time": 0.25}
+    ]},
+    {"pose": {"base_yaw": 0}, "time": 0.3},
+    {"wait": 0.3},
+    {"home": true, "time": 0.9}
+  ]
+}

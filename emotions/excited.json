@@ -1,0 +1,16 @@
+{
+  "name": "excited",
+  "kind": "emotion",
+  "description": "Big, fast and wiggly. Swings side to side like a wagging tail, rapid orange pulse.",
+  "led": {"color": "orange", "pattern": "pulse", "rate": 3.0},
+  "steps": [
+    {"pose": {"shoulder": 20, "elbow": -12, "wrist": -30}, "time": 0.35, "ease": "out"},
+    {"repeat": 4, "steps": [
+      {"pose": {"base_yaw": 35, "shoulder": 30, "elbow": 4, "wrist": -34, "head_yaw": -30}, "time": 0.3},
+      {"pose": {"base_yaw": -35, "shoulder": 14, "elbow": -14, "wrist": -18, "head_yaw": 30}, "time": 0.3}
+    ]},
+    {"pose": {"base_yaw": 0, "shoulder": 18, "elbow": -8, "wrist": -24, "head_yaw": 0}, "time": 0.4},
+    {"wait": 0.4},
+    {"home": true, "time": 1.0}
+  ]
+}

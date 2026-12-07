@@ -1,0 +1,16 @@
+{
+  "name": "sleepy",
+  "kind": "emotion",
+  "description": "Nods off, jerks awake, nods off again. The glow dims as the eyes close.",
+  "led": {"color": "warm", "brightness": 0.5, "pattern": "breathe", "rate": 0.2},
+  "steps": [
+    {"pose": {"elbow": 18, "wrist": 24, "head_yaw": -6}, "time": 2.0, "ease": "in"},
+    {"pose": {"elbow": 30, "wrist": 44}, "time": 1.6},
+    {"pose": {"elbow": 6, "wrist": -4, "head_yaw": 0}, "time": 0.3, "ease": "snap", "led": {"brightness": 0.9, "fade": 0.1}},
+    {"wait": 0.5},
+    {"pose": {"elbow": 22, "wrist": 38}, "time": 2.0, "led": {"brightness": 0.3, "fade": 1.5}},
+    {"pose": {"elbow": 34, "wrist": 52, "head_yaw": -10}, "time": 1.8, "led": {"brightness": 0.1, "fade": 1.5}},
+    {"wait": 1.0},
+    {"home": true, "time": 1.4, "led": {"brightness": 1.0, "pattern": "steady", "fade": 1.0}}
+  ]
+}

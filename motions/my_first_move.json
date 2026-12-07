@@ -1,0 +1,14 @@
+{
+  "name": "my_first_move",
+  "kind": "motion",
+  "description": "Starter example: look up, look around, then bow. Copy this file and change the numbers.",
+  "led": {"color": "cyan"},
+  "steps": [
+    {"note": "Joint angles are in degrees. Joints you leave out stay where they are.", "pose": {"shoulder": 15, "wrist": -20}, "time": 1.0},
+    {"pose": {"head_yaw": 40}, "time": 0.8},
+    {"pose": {"head_yaw": -40}, "time": 1.2},
+    {"wait": 0.5},
+    {"pose": {"head_yaw": 0, "shoulder": 25, "elbow": 20, "wrist": 25}, "time": 1.0, "led": {"color": "green"}},
+    {"home": true, "time": 1.2}
+  ]
+}

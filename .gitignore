@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Things the scripts write while you experiment (use `git add -f` if you want to keep one)
+/poses.json
+/recording.csv
+/lamp_frame.png
+/lamp_demo.mp4
+recordings/*
+!recordings/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

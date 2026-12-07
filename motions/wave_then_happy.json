@@ -1,0 +1,19 @@
+{
+  "name": "wave_then_happy",
+  "kind": "motion",
+  "description": "Shows repeat, delta, LED patterns and mixing in a built-in emotion: wave hello, then act happy at half strength.",
+  "led": {"color": "yellow", "pattern": "breathe", "rate": 0.5},
+  "steps": [
+    {"pose": {"shoulder": 12, "elbow": -10, "wrist": -20}, "time": 0.6, "ease": "out"},
+    {"repeat": 3, "steps": [
+      {"delta": {"base_yaw": 25}, "time": 0.25},
+      {"delta": {"base_yaw": -50}, "time": 0.4},
+      {"delta": {"base_yaw": 25}, "time": 0.25}
+    ]},
+    {"wait": 0.3},
+    {"emotion": "happy", "intensity": 0.5},
+    {"led": {"color": "white", "pattern": "blink", "rate": 4}},
+    {"wait": 0.6},
+    {"home": true, "time": 1.0, "led": {"color": "warm", "pattern": "steady"}}
+  ]
+}

@@ -1,0 +1,274 @@
+<mujoco model="desk_buddy_lamp">
+  <!--
+    Desk Buddy autonomous OS lamp - 5-DOF servo arm (units: metres, kg, radians)
+    Geometry, joint axes and joint positions come from lamp.stp (Lamp Final V1).
+    Origin: centre of the base yaw axis, on the floor underneath the base.
+
+    Joint chain (all driven by position actuators, like the STS3215 servos):
+      base_yaw   (z)  swivel on the base servo
+      shoulder   (y)  servo in the swivel, drives Arm 1
+      elbow      (y)  servo in Arm 1, drives Arm 2
+      wrist      (y)  servo in Arm 2, drives Pat U bracket + neck
+      head_yaw   (z)  STS3215 inside the head, turns the head on the neck
+
+    Collisions: every link has convex-decomposed collision shapes (meshes/col, hidden group 3) built
+    from the real parts, so links stop on each other, the base and the floor. Neighbouring links that
+    share a joint are excluded. Joint ranges are set to the single-joint collision-free limits.
+    Additions for the emotion simulator (geometry, joints and masses are unchanged):
+      - camera "face"   3/4 view of the shade opening, used for recordings
+      - material "led_mat" + geom "led_glow"   visual-only bulb whose colour/brightness
+        desk_buddy/lamp.py changes at run time to show emotions (the lamp_led light changes with it)
+  -->
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <size memory="64M"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <quality shadowsize="4096"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.6 0.6 0.6" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <default>
+    <default class="vis">
+      <geom contype="0" conaffinity="0" group="1"/>
+      <default class="print">
+        <geom density="250" rgba="0.93 0.92 0.88 1"/>
+      </default>
+      <default class="servo">
+        <geom mass="0.055" rgba="0.14 0.14 0.17 1"/>
+      </default>
+    </default>
+    <default class="col">
+      <geom contype="1" conaffinity="1" group="3" density="0" rgba="1 0.2 0.2 0.15" condim="3" friction="0.8 0.01 0.001" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    </default>
+    <joint damping="0.05" armature="0.01" frictionloss="0.02"/>
+    <position kp="40" kv="1.5" forcerange="-2.9 2.9" ctrllimited="true"/>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.75 0.82 0.9" rgb2="0.2 0.25 0.32" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.22 0.24 0.27" rgb2="0.27 0.29 0.33" width="512" height="512" mark="edge" markrgb="0.35 0.37 0.4"/>
+    <material name="led_mat" rgba="1 0.82 0.45 1" emission="1.0"/>
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0.12"/>
+
+    <mesh name="base_print"      file="base_print.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="base_servo"      file="base_servo.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="yaw_print"       file="yaw_print.stl"       scale="0.001 0.001 0.001"/>
+    <mesh name="shoulder_servo"  file="shoulder_servo.stl"  scale="0.001 0.001 0.001"/>
+    <mesh name="arm1_print"      file="arm1_print.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="elbow_servo"     file="elbow_servo.stl"     scale="0.001 0.001 0.001"/>
+    <mesh name="arm2_print"      file="arm2_print.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="wrist_servo"     file="wrist_servo.stl"     scale="0.001 0.001 0.001"/>
+    <mesh name="neck_print"      file="neck_print.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="head_print"      file="head_print.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="head_servo"      file="head_servo.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_00" file="col/arm1_print_00.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_01" file="col/arm1_print_01.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_02" file="col/arm1_print_02.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_03" file="col/arm1_print_03.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_04" file="col/arm1_print_04.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_05" file="col/arm1_print_05.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_06" file="col/arm1_print_06.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_07" file="col/arm1_print_07.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_08" file="col/arm1_print_08.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_09" file="col/arm1_print_09.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_10" file="col/arm1_print_10.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm1_print_11" file="col/arm1_print_11.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_00" file="col/arm2_print_00.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_01" file="col/arm2_print_01.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_02" file="col/arm2_print_02.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_03" file="col/arm2_print_03.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_04" file="col/arm2_print_04.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_05" file="col/arm2_print_05.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_06" file="col/arm2_print_06.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_07" file="col/arm2_print_07.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_08" file="col/arm2_print_08.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_09" file="col/arm2_print_09.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_10" file="col/arm2_print_10.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_arm2_print_11" file="col/arm2_print_11.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_00" file="col/head_print_00.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_01" file="col/head_print_01.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_02" file="col/head_print_02.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_03" file="col/head_print_03.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_04" file="col/head_print_04.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_05" file="col/head_print_05.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_06" file="col/head_print_06.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_07" file="col/head_print_07.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_08" file="col/head_print_08.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_09" file="col/head_print_09.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_10" file="col/head_print_10.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_11" file="col/head_print_11.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_12" file="col/head_print_12.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_13" file="col/head_print_13.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_14" file="col/head_print_14.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_15" file="col/head_print_15.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_16" file="col/head_print_16.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_17" file="col/head_print_17.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_18" file="col/head_print_18.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_head_print_19" file="col/head_print_19.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_neck_print_00" file="col/neck_print_00.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_neck_print_01" file="col/neck_print_01.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_neck_print_02" file="col/neck_print_02.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_neck_print_03" file="col/neck_print_03.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_neck_print_04" file="col/neck_print_04.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_neck_print_05" file="col/neck_print_05.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_yaw_print_00" file="col/yaw_print_00.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_yaw_print_01" file="col/yaw_print_01.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_yaw_print_02" file="col/yaw_print_02.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_yaw_print_03" file="col/yaw_print_03.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_yaw_print_04" file="col/yaw_print_04.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_yaw_print_05" file="col/yaw_print_05.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_yaw_print_06" file="col/yaw_print_06.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="c_yaw_print_07" file="col/yaw_print_07.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0.6 -0.6 1.2" dir="-0.5 0.5 -1" diffuse="0.7 0.7 0.7" castshadow="true"/>
+    <geom name="floor" type="plane" size="1 1 0.05" material="grid" contype="1" conaffinity="1"/>
+    <camera name="front" pos="0.0 -0.95 0.42" xyaxes="1 0 0 0 0.25 1" fovy="35"/>
+    <camera name="face" pos="0.80 -0.50 0.42" xyaxes="0.560 0.829 -0.000 -0.137 0.093 0.986" fovy="35"/>
+    <camera name="iso" pos="0.55 -0.65 0.55" xyaxes="0.77 0.64 0 -0.25 0.30 0.92" fovy="35"/>
+
+    <!-- static base: mesh = visual, box = collision -->
+    <body name="base">
+      <geom class="print" type="mesh" mesh="base_print" mass="0.25"/>
+      <geom class="col" type="mesh" mesh="base_print"/>
+      <geom class="servo" type="mesh" mesh="base_servo"/>
+      <geom class="col" type="mesh" mesh="base_servo"/>
+      <geom name="base_col" type="box" size="0.0915 0.0915 0.0298" pos="0 0 0.0298" mass="0.6"
+            rgba="1 0 0 0" group="3" contype="1" conaffinity="1"/>
+
+      <!-- yaw link: swivel + base servo horn, axis z through the base servo -->
+      <body name="yaw" pos="0 0 0">
+        <joint name="base_yaw" type="hinge" axis="0 0 1" range="-2.97 2.97"/>
+        <geom class="print" type="mesh" mesh="yaw_print"/>
+        <geom class="col" type="mesh" mesh="c_yaw_print_00"/>
+        <geom class="col" type="mesh" mesh="c_yaw_print_01"/>
+        <geom class="col" type="mesh" mesh="c_yaw_print_02"/>
+        <geom class="col" type="mesh" mesh="c_yaw_print_03"/>
+        <geom class="col" type="mesh" mesh="c_yaw_print_04"/>
+        <geom class="col" type="mesh" mesh="c_yaw_print_05"/>
+        <geom class="col" type="mesh" mesh="c_yaw_print_06"/>
+        <geom class="col" type="mesh" mesh="c_yaw_print_07"/>
+        <geom class="servo" type="mesh" mesh="shoulder_servo"/>
+        <geom class="col" type="mesh" mesh="shoulder_servo"/>
+
+        <!-- Arm 1: shoulder axis along y, 96.7 mm above the base floor -->
+        <body name="arm1" pos="0 0 0.0967">
+          <joint name="shoulder" type="hinge" axis="0 1 0" range="-0.88 1.22"/>
+          <geom class="print" type="mesh" mesh="arm1_print" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_00" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_01" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_02" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_03" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_04" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_05" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_06" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_07" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_08" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_09" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_10" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="c_arm1_print_11" pos="0 0 -0.0967"/>
+          <geom class="servo" type="mesh" mesh="elbow_servo" pos="0 0 -0.0967"/>
+          <geom class="col" type="mesh" mesh="elbow_servo" pos="0 0 -0.0967"/>
+
+          <!-- Arm 2: elbow axis along y -->
+          <body name="arm2" pos="-0.0951 0 0.09865">
+            <joint name="elbow" type="hinge" axis="0 1 0" range="-1.75 1.16"/>
+            <geom class="print" type="mesh" mesh="arm2_print" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_00" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_01" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_02" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_03" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_04" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_05" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_06" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_07" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_08" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_09" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_10" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="c_arm2_print_11" pos="0.0951 0 -0.19535"/>
+            <geom class="servo" type="mesh" mesh="wrist_servo" pos="0.0951 0 -0.19535"/>
+            <geom class="col" type="mesh" mesh="wrist_servo" pos="0.0951 0 -0.19535"/>
+
+            <!-- Pat U bracket + neck: wrist axis along y -->
+            <body name="neck" pos="0.0728 0 0.06605">
+              <joint name="wrist" type="hinge" axis="0 1 0" range="-1.17 1.57"/>
+              <geom class="print" type="mesh" mesh="neck_print" pos="0.0223 0 -0.2614"/>
+              <geom class="col" type="mesh" mesh="c_neck_print_00" pos="0.0223 0 -0.2614"/>
+              <geom class="col" type="mesh" mesh="c_neck_print_01" pos="0.0223 0 -0.2614"/>
+              <geom class="col" type="mesh" mesh="c_neck_print_02" pos="0.0223 0 -0.2614"/>
+              <geom class="col" type="mesh" mesh="c_neck_print_03" pos="0.0223 0 -0.2614"/>
+              <geom class="col" type="mesh" mesh="c_neck_print_04" pos="0.0223 0 -0.2614"/>
+              <geom class="col" type="mesh" mesh="c_neck_print_05" pos="0.0223 0 -0.2614"/>
+
+              <!-- Head: yaw axis z through the head servo horn -->
+              <body name="head" pos="-0.0043 0.0019 0.0543">
+                <joint name="head_yaw" type="hinge" axis="0 0 1" range="-2.97 2.97"/>
+                <geom class="print" type="mesh" mesh="head_print" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_00" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_01" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_02" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_03" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_04" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_05" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_06" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_07" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_08" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_09" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_10" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_11" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_12" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_13" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_14" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_15" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_16" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_17" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_18" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="c_head_print_19" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="servo" type="mesh" mesh="head_servo" pos="0.0266 -0.0019 -0.3157"/>
+                <geom class="col" type="mesh" mesh="head_servo" pos="0.0266 -0.0019 -0.3157"/>
+                <!-- LED strip on the +x side of the head -->
+                <geom name="led_glow" type="sphere" size="0.013" pos="0.058 -0.0019 0.0267"
+                      contype="0" conaffinity="0" group="1" mass="0" material="led_mat"/>
+                <light name="lamp_led" pos="0.064 -0.0019 0.0267" dir="1 0 -0.35"
+                       cutoff="55" exponent="4" diffuse="1.0 0.95 0.8" castshadow="true"/>
+                <site name="lamp_tip" pos="0.064 -0.0019 0.0267" size="0.004" rgba="1 0.9 0.5 1"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base"  body2="yaw"/>
+    <exclude body1="yaw"   body2="arm1"/>
+    <exclude body1="arm1"  body2="arm2"/>
+    <exclude body1="arm2"  body2="neck"/>
+    <exclude body1="neck"  body2="head"/>
+  </contact>
+
+  <actuator>
+    <position name="act_base_yaw" joint="base_yaw" ctrlrange="-2.97 2.97"/>
+    <position name="act_shoulder" joint="shoulder" ctrlrange="-0.88 1.22"/>
+    <position name="act_elbow"    joint="elbow"    ctrlrange="-1.75 1.16"/>
+    <position name="act_wrist"    joint="wrist"    ctrlrange="-1.17 1.57"/>
+    <position name="act_head_yaw" joint="head_yaw" ctrlrange="-2.97 2.97"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="q_base_yaw" joint="base_yaw"/>
+    <jointpos name="q_shoulder" joint="shoulder"/>
+    <jointpos name="q_elbow"    joint="elbow"/>
+    <jointpos name="q_wrist"    joint="wrist"/>
+    <jointpos name="q_head_yaw" joint="head_yaw"/>
+    <framepos name="lamp_tip_pos" objtype="site" objname="lamp_tip"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0" ctrl="0 0 0 0 0"/>
+  </keyframe>
+</mujoco>

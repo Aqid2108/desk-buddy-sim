@@ -1,0 +1,16 @@
+{
+  "name": "curious",
+  "kind": "emotion",
+  "description": "Leans in and looks around with a tilted head. Cyan glow.",
+  "led": {"color": "cyan", "pattern": "breathe", "rate": 0.6},
+  "steps": [
+    {"pose": {"shoulder": 28, "elbow": 10, "wrist": -12}, "time": 0.9, "ease": "out"},
+    {"pose": {"base_yaw": 16, "head_yaw": 30, "wrist": -24}, "time": 0.7},
+    {"wait": 0.6},
+    {"pose": {"base_yaw": -16, "head_yaw": -30, "wrist": -20}, "time": 1.0},
+    {"wait": 0.6},
+    {"pose": {"base_yaw": 0, "head_yaw": 0, "shoulder": 18, "wrist": -16}, "time": 0.8},
+    {"wait": 0.4},
+    {"home": true, "time": 1.1}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "surprised",
+  "kind": "emotion",
+  "description": "Recoils and snaps its head up, white flash, a little tremble, then settles.",
+  "led": {"color": "white", "brightness": 1.0, "fade": 0},
+  "steps": [
+    {"pose": {"shoulder": -22, "elbow": -30, "wrist": -18, "head_yaw": 0}, "time": 0.2, "ease": "snap"},
+    {"wait": 0.5},
+    {"pose": {"head_yaw": 8}, "time": 0.12},
+    {"pose": {"head_yaw": -8}, "time": 0.12},
+    {"pose": {"head_yaw": 0}, "time": 0.12},
+    {"wait": 0.6},
+    {"pose": {"shoulder": -8, "elbow": -10, "wrist": -10}, "time": 1.0, "led": {"color": "warm", "fade": 0.6}},
+    {"wait": 0.4},
+    {"home": true, "time": 1.2}
+  ]
+}

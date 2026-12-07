@@ -1,0 +1,16 @@
+{
+  "name": "angry",
+  "kind": "emotion",
+  "description": "Lunges forward, head down, shakes side to side. Red flickering glow.",
+  "led": {"color": "red", "pattern": "flicker", "rate": 5.0},
+  "steps": [
+    {"pose": {"shoulder": 36, "elbow": 14, "wrist": 30}, "time": 0.5, "ease": "in"},
+    {"repeat": 3, "steps": [
+      {"pose": {"head_yaw": 34}, "time": 0.18, "ease": "linear"},
+      {"pose": {"head_yaw": -34}, "time": 0.18, "ease": "linear"}
+    ]},
+    {"pose": {"head_yaw": 0, "shoulder": 40, "wrist": 34}, "time": 0.3, "ease": "out"},
+    {"wait": 0.9},
+    {"home": true, "time": 1.4}
+  ]
+}

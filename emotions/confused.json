@@ -1,0 +1,15 @@
+{
+  "name": "confused",
+  "kind": "emotion",
+  "description": "Head swings left and right, then slumps a little. Purple pulse.",
+  "led": {"color": "purple", "pattern": "pulse", "rate": 1.2},
+  "steps": [
+    {"pose": {"shoulder": -4, "elbow": 6, "wrist": -8, "head_yaw": 28}, "time": 0.7},
+    {"pose": {"head_yaw": -28, "wrist": -14, "base_yaw": -10}, "time": 1.0},
+    {"pose": {"head_yaw": 22, "wrist": -4, "base_yaw": 8}, "time": 0.9},
+    {"pose": {"head_yaw": -16, "wrist": -12, "base_yaw": -5}, "time": 0.8},
+    {"pose": {"head_yaw": 0, "base_yaw": 0, "shoulder": -8, "elbow": 14, "wrist": 10}, "time": 0.9},
+    {"wait": 0.6},
+    {"home": true, "time": 1.1}
+  ]
+}

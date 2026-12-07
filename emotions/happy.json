@@ -1,0 +1,16 @@
+{
+  "name": "happy",
+  "kind": "emotion",
+  "description": "Perky and bouncy. Head up, a happy wiggle, bright yellow heartbeat pulse.",
+  "led": {"color": "yellow", "pattern": "pulse", "rate": 1.8},
+  "steps": [
+    {"pose": {"shoulder": 14, "elbow": -8, "wrist": -22, "head_yaw": 0}, "time": 0.5, "ease": "out"},
+    {"repeat": 3, "steps": [
+      {"pose": {"shoulder": 22, "elbow": 6, "wrist": -26, "head_yaw": 20}, "time": 0.3},
+      {"pose": {"shoulder": 10, "elbow": -10, "wrist": -16, "head_yaw": -20}, "time": 0.3}
+    ]},
+    {"pose": {"shoulder": 12, "elbow": -6, "wrist": -20, "head_yaw": 0}, "time": 0.4},
+    {"wait": 0.5},
+    {"home": true, "time": 1.0}
+  ]
+}

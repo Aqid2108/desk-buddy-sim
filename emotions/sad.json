@@ -1,0 +1,15 @@
+{
+  "name": "sad",
+  "kind": "emotion",
+  "description": "Slow droop, head hangs and turns away. Dim blue glow that fades in and out.",
+  "led": {"color": "blue", "brightness": 0.4, "pattern": "breathe", "rate": 0.15},
+  "steps": [
+    {"pose": {"shoulder": 8, "elbow": 32, "wrist": 46, "head_yaw": 0}, "time": 2.2},
+    {"pose": {"shoulder": 12, "elbow": 34, "wrist": 54, "head_yaw": -14}, "time": 1.6},
+    {"wait": 1.2},
+    {"pose": {"shoulder": 6, "elbow": 28, "wrist": 42, "head_yaw": -8}, "time": 1.2},
+    {"pose": {"shoulder": 12, "elbow": 34, "wrist": 54}, "time": 1.4},
+    {"wait": 0.8},
+    {"home": true, "time": 2.0}
+  ]
+}

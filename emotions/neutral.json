@@ -1,0 +1,13 @@
+{
+  "name": "neutral",
+  "kind": "emotion",
+  "description": "Calm idle. A slow breathing sway with a soft warm glow.",
+  "led": {"color": "warm", "pattern": "breathe", "rate": 0.25},
+  "steps": [
+    {"repeat": 2, "steps": [
+      {"pose": {"shoulder": 4, "elbow": 2, "wrist": -3}, "time": 1.9},
+      {"pose": {"shoulder": -2, "elbow": -1, "wrist": 2}, "time": 1.9}
+    ]},
+    {"home": true, "time": 1.0}
+  ]
+}

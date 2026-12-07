@@ -1,0 +1,16 @@
+{
+  "name": "shake_no",
+  "kind": "gesture",
+  "description": "Three head shakes for no. Orange glow.",
+  "led": {"color": "orange"},
+  "steps": [
+    {"pose": {"shoulder": 8, "wrist": 6}, "time": 0.4},
+    {"repeat": 3, "steps": [
+      {"pose": {"head_yaw": 30}, "time": 0.2},
+      {"pose": {"head_yaw": -30}, "time": 0.2}
+    ]},
+    {"pose": {"head_yaw": 0}, "time": 0.2},
+    {"wait": 0.3},
+    {"home": true, "time": 0.8}
+  ]
+}

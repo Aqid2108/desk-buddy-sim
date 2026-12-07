@@ -1,0 +1,53 @@
+[
+  {
+    "name": "pose_1",
+    "rad": {
+      "base_yaw": 0.0,
+      "shoulder": 0.1745,
+      "elbow": 0.0,
+      "wrist": -0.2618,
+      "head_yaw": 0.0
+    },
+    "deg": {
+      "base_yaw": 0.0,
+      "shoulder": 10.0,
+      "elbow": 0.0,
+      "wrist": -15.0,
+      "head_yaw": 0.0
+    }
+  },
+  {
+    "name": "pose_2",
+    "rad": {
+      "base_yaw": 0.6109,
+      "shoulder": 0.4363,
+      "elbow": 0.2618,
+      "wrist": 0.0873,
+      "head_yaw": 0.4363
+    },
+    "deg": {
+      "base_yaw": 35.0,
+      "shoulder": 25.0,
+      "elbow": 15.0,
+      "wrist": 5.0,
+      "head_yaw": 25.0
+    }
+  },
+  {
+    "name": "pose_3",
+    "rad": {
+      "base_yaw": -0.6109,
+      "shoulder": 0.4363,
+      "elbow": 0.2618,
+      "wrist": 0.0873,
+      "head_yaw": -0.4363
+    },
+    "deg": {
+      "base_yaw": -35.0,
+      "shoulder": 25.0,
+      "elbow": 15.0,
+      "wrist": 5.0,
+      "head_yaw": -25.0
+    }
+  }
+]

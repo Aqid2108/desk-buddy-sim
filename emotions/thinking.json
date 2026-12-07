@@ -1,0 +1,16 @@
+{
+  "name": "thinking",
+  "kind": "emotion",
+  "description": "Looks up and to the side while a blue light pulses. Turns green when it has an answer.",
+  "led": {"color": "blue", "pattern": "pulse", "rate": 0.9},
+  "steps": [
+    {"pose": {"shoulder": 10, "elbow": 2, "wrist": -24, "head_yaw": 30, "base_yaw": 14}, "time": 1.0, "ease": "out"},
+    {"repeat": 2, "steps": [
+      {"pose": {"head_yaw": 22, "wrist": -20}, "time": 1.0},
+      {"pose": {"head_yaw": 32, "wrist": -26}, "time": 1.0}
+    ]},
+    {"pose": {"shoulder": 14, "elbow": 8, "wrist": -8, "head_yaw": 0, "base_yaw": 0}, "time": 0.5, "led": {"color": "green", "pattern": "steady"}},
+    {"wait": 0.4},
+    {"home": true, "time": 1.0}
+  ]
+}
